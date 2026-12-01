@@ -26,6 +26,7 @@ import openpi.training.droid_rlds_dataset as droid_rlds_dataset
 import openpi.training.misc.polaris_config as polaris_config
 import openpi.training.misc.roboarena_config as roboarena_config
 import openpi.training.optimizer as _optimizer
+from openpi.training.scene_mask_aug import SceneMaskAugConfig
 import openpi.training.weight_loaders as weight_loaders
 import openpi.transforms as _transforms
 
@@ -110,6 +111,9 @@ class DataConfig:
     # Optional weighted mixture of LeRobot datasets. If non-empty, the data loader samples
     # from these repos with P(i) ∝ weight_i (size-independent). `repo_id` remains the assets path.
     mixtures: Sequence[LeRobotMixture] = ()
+
+    # Train-time background / clothes augmentation from per-frame scene masks (LeRobot datasets only).
+    scene_mask_aug: SceneMaskAugConfig | None = None
 
     # Only used for RLDS data loader (ie currently only used for DROID).
     rlds_data_dir: str | None = None
@@ -421,6 +425,9 @@ class LerobotAgilexDataConfig(DataConfigFactory):
     # Weighted mixture of LeRobot datasets (optional). See LeRobotMixture.
     mixtures: Sequence[LeRobotMixture] = ()
 
+    # Optional train-time scene augmentation, see openpi.training.scene_mask_aug.
+    scene_mask_aug: SceneMaskAugConfig | None = None
+
     @override
     def create(self, assets_dirs: pathlib.Path, model_config: _model.BaseModelConfig) -> DataConfig:
 
@@ -471,6 +478,7 @@ class LerobotAgilexDataConfig(DataConfigFactory):
             model_transforms=model_transforms,
             action_sequence_keys=self.action_sequence_keys,
             mixtures=self.mixtures,
+            scene_mask_aug=self.scene_mask_aug,
         )
 
 @dataclasses.dataclass(frozen=True)
@@ -1675,6 +1683,135 @@ _CONFIGS = [
         save_interval=2500,
         keep_period=5_000,
         num_workers=8,
+        batch_size=128,  # 4x A100
+        wandb_enabled=True,  # WANDB_MODE=offline at launch
+    ),
+    # Continue from dagger40@10000.
+    # new70% equal(blue_purple_1124 / bw1116 / 1119) + old30% equal(clothes_base / dagger_human).
+    # Weights 45:45:70:70:70.
+    TrainConfig(
+        name="pi05_flatten_fold_clothes_d1124",
+        model=pi0_config.Pi0Config(pi05=True),
+        data=LerobotAgilexDataConfig(
+            repo_id="/home/kian/kai0/data/FlattenFold/base",
+            default_prompt="Flatten and fold the cloth.",
+            use_delta_joint_actions=False,
+            mixtures=(
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_clothes_lerobot_base",
+                    weight=45.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/kai0_dagger_human_lerobot_1106_1110_1117",
+                    weight=45.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_blue_purple_1124_lerobot",
+                    weight=70.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_blue_white_11_16_lerobot",
+                    weight=70.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/kai0_dagger_flatten_fold_clothes_1119_human_lerobot",
+                    weight=70.0,
+                ),
+            ),
+        ),
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "/home/kian/kai0/checkpoints/pi05_flatten_fold_mix1110_replay25_dagger40/my_fold_replay25_dagger40/10000/params"
+        ),
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=500,
+            peak_lr=5e-6,
+            decay_steps=30_000,
+            decay_lr=1e-6,
+        ),
+        num_train_steps=30_000,
+        save_interval=2500,
+        keep_period=5_000,
+        num_workers=8,
+        batch_size=128,  # 4x A100
+        wandb_enabled=True,  # WANDB_MODE=offline at launch
+    ),
+    # Socks-only continue from clothes_d1124@15000. New prompt; no clothes replay.
+    TrainConfig(
+        name="pi05_flatten_fold_socks_base",
+        model=pi0_config.Pi0Config(pi05=True),
+        data=LerobotAgilexDataConfig(
+            repo_id="/home/kian/kai0/data/FlattenFold/base",
+            default_prompt="Flatten and fold the socks.",
+            use_delta_joint_actions=False,
+            mixtures=(
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_socks/flatten_fold_socks_base",
+                    weight=1.0,
+                ),
+            ),
+        ),
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "/home/kian/kai0/checkpoints/pi05_flatten_fold_clothes_d1124/my_fold_clothes_d1124/15000/params"
+        ),
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=500,
+            peak_lr=5e-6,
+            decay_steps=30_000,
+            decay_lr=1e-6,
+        ),
+        num_train_steps=30_000,
+        save_interval=2500,
+        keep_period=5_000,
+        num_workers=8,
+        batch_size=128,
+        wandb_enabled=True,  # WANDB_MODE=offline at launch
+    ),
+    # From Task_A/mixed_1. d1124 mixture without the white-clothes set (blue_white_11_16), weights 45:45:70:70,
+    # plus train-time scene augmentation from the r4 clothes / robot-arm masks. repo_id holds norm_stats.json,
+    # the mask sidecar (masks/) and the background bank (bg_bank/).
+    TrainConfig(
+        name="pi05_flatten_fold_clothes_nowhite_sceneaug",
+        model=pi0_config.Pi0Config(pi05=True),
+        data=LerobotAgilexDataConfig(
+            repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes_sceneaug_r4",
+            default_prompt="Flatten and fold the cloth.",
+            use_delta_joint_actions=False,
+            mixtures=(
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_clothes_lerobot_base",
+                    weight=45.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/kai0_dagger_human_lerobot_1106_1110_1117",
+                    weight=45.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_blue_purple_1124_lerobot",
+                    weight=70.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/kai0_dagger_flatten_fold_clothes_1119_human_lerobot",
+                    weight=70.0,
+                ),
+            ),
+            scene_mask_aug=SceneMaskAugConfig(
+                mask_root="/home/kian/kai0/data/FlattenFold/fold_clothes_sceneaug_r4/masks",
+                bg_bank="/home/kian/kai0/data/FlattenFold/fold_clothes_sceneaug_r4/bg_bank",
+            ),
+        ),
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "/home/kian/kai0/checkpoints/Task_A/mixed_1/params"
+        ),
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1_000,
+            peak_lr=2.5e-5,
+            decay_steps=30_000,
+            decay_lr=2.5e-6,
+        ),
+        num_train_steps=30_000,
+        save_interval=2500,
+        keep_period=5_000,
+        num_workers=16,
         batch_size=128,  # 4x A100
         wandb_enabled=True,  # WANDB_MODE=offline at launch
     ),

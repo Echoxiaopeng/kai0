@@ -14,6 +14,7 @@ import torch
 import openpi.models.model as _model
 import openpi.training.config as _config
 from openpi.training.droid_rlds_dataset import DroidRldsDataset
+from openpi.training.scene_mask_aug import SceneMaskAugDataset
 import openpi.transforms as _transforms
 from openpi.training.advantage_dataset import AdvantageLerobotDataset
 
@@ -195,14 +196,15 @@ def create_torch_dataset(
         datasets = []
         weights = []
         for mix in data_config.mixtures:
-            datasets.append(
-                _make_lerobot_dataset(
-                    mix.repo_id,
-                    action_horizon,
-                    data_config.action_sequence_keys,
-                    prompt_from_task=data_config.prompt_from_task,
-                )
+            ds = _make_lerobot_dataset(
+                mix.repo_id,
+                action_horizon,
+                data_config.action_sequence_keys,
+                prompt_from_task=data_config.prompt_from_task,
             )
+            if data_config.scene_mask_aug is not None:
+                ds = SceneMaskAugDataset(ds, mix.repo_id, data_config.scene_mask_aug)
+            datasets.append(ds)
             weights.append(mix.weight)
         return MixtureDataset(datasets, weights)
 
