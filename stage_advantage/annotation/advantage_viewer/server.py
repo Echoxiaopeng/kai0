@@ -9,7 +9,7 @@ Usage:
 
 cd /data3/kian_workspace/kai0
 .venv/bin/python -u stage_advantage/annotation/advantage_viewer/server.py \
-  --dataset /data3/kian_workspace/RLinf/FlattenFold/flatten_fold_clothes_base_lerobot \
+  --dataset /data3/kian_workspace/kai0/data/FlattenFoldClothes/flatten_fold_clothes_base_lerobot \
   --label-dirname data_KAI0_10000 \
   --host 0.0.0.0 --port 18765
 
@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import mimetypes
 import os
 import re
@@ -35,7 +36,34 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 import numpy as np
 import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
+
+
+def _json_num(x):
+    """JSON-safe float: None / non-finite → None (becomes null)."""
+    if x is None:
+        return None
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if math.isfinite(v) else None
+
+
+def _parquet_has_finite_stage_gt(parquet: Path) -> bool:
+    """True only if stage_progress_gt exists and has at least one finite value."""
+    try:
+        table = pq.read_table(parquet, columns=["stage_progress_gt"])
+    except Exception:  # noqa: BLE001
+        return False
+    if "stage_progress_gt" not in table.column_names or table.num_rows == 0:
+        return False
+    try:
+        return bool(pc.any(pc.is_finite(table["stage_progress_gt"].combine_chunks())).as_py())
+    except Exception:  # noqa: BLE001
+        vals = table["stage_progress_gt"].to_pylist()
+        return any(_json_num(x) is not None for x in vals)
 
 from export_clean import default_export_out_dir, export_clean_dataset
 
@@ -125,7 +153,11 @@ def count_episode_parquets(data_root: Path) -> int:
     return sum(1 for _ in data_root.rglob("episode_*.parquet"))
 
 
-def discover_datasets(roots: list[Path], extra: Path | None = None) -> list[dict]:
+def discover_datasets(
+    roots: list[Path],
+    extra: Path | None = None,
+    extras: list[Path] | None = None,
+) -> list[dict]:
     found: dict[str, Path] = {}
     for root in roots:
         root = root.resolve()
@@ -136,10 +168,12 @@ def discover_datasets(roots: list[Path], extra: Path | None = None) -> list[dict
         for child in sorted(root.iterdir()):
             if is_lerobot_dataset(child):
                 found[str(child.resolve())] = child.resolve()
-    if extra is not None:
-        extra = extra.resolve()
-        if is_lerobot_dataset(extra):
-            found[str(extra)] = extra
+    for item in [extra, *(extras or [])]:
+        if item is None:
+            continue
+        item = Path(item).resolve()
+        if is_lerobot_dataset(item):
+            found[str(item)] = item
     out = []
     for path in sorted(found.values(), key=lambda p: (p.parent.name, p.name)):
         out.append(
@@ -161,14 +195,17 @@ class AppState:
         self.label_dirname = label_dirname
         self.camera = camera
         self.roots = [r.resolve() for r in roots]
+        self.extra_datasets: list[Path] = []
+
+    def _under_roots(self, path: Path) -> bool:
+        return any(path == r or str(path).startswith(str(r) + "/") for r in self.roots)
 
     def select(self, dataset_path: str | Path, label_dirname: str | None = None) -> None:
         path = Path(dataset_path).resolve()
         if not is_lerobot_dataset(path):
             raise ValueError(f"not a lerobot dataset: {path}")
-        under_root = any(path == r or str(path).startswith(str(r) + "/") for r in self.roots)
-        if not under_root and path != self.dataset:
-            raise ValueError(f"dataset outside configured roots: {path}")
+        if not self._under_roots(path) and path not in self.extra_datasets:
+            self.extra_datasets.append(path)
         self.dataset = path
         labels = discover_label_dirs(path)
         if label_dirname and label_dirname in labels:
@@ -326,10 +363,12 @@ def list_source_episodes(dataset: Path) -> list[dict]:
         try:
             pf = pq.ParquetFile(parquet)
             n = int(pf.metadata.num_rows)
-            has_gt = "stage_progress_gt" in pf.schema_arrow.names
+            has_col = "stage_progress_gt" in pf.schema_arrow.names
         except Exception:  # noqa: BLE001
             n = 0
-            has_gt = False
+            has_col = False
+        # Column present but all-NaN (merged collect eps) is NOT real GT.
+        has_gt = bool(has_col and _parquet_has_finite_stage_gt(parquet))
         ann = anns.get(str(ep_idx), {})
         episodes.append(
             {
@@ -397,12 +436,18 @@ def _summarize_labeled_parquet(parquet: Path, label_root: Path) -> dict | None:
     rel = parquet.relative_to(label_root)
     chunk = rel.parts[0] if len(rel.parts) > 1 else "chunk-000"
     try:
-        try:
-            table = pq.read_table(
-                parquet, columns=["absolute_value", "absolute_advantage", "task_index"]
+        schema_names = set(pq.ParquetFile(parquet).schema_arrow.names)
+        want_cols = [
+            c
+            for c in (
+                "absolute_value",
+                "absolute_advantage",
+                "task_index",
+                "is_positive",
             )
-        except Exception:
-            table = pq.read_table(parquet, columns=["absolute_value", "absolute_advantage"])
+            if c in schema_names
+        ]
+        table = pq.read_table(parquet, columns=want_cols)
         abs_v = table["absolute_value"].to_numpy(zero_copy_only=False).astype(np.float64, copy=False)
         abs_a = table["absolute_advantage"].to_numpy(zero_copy_only=False).astype(np.float64, copy=False)
         n = len(abs_v)
@@ -417,24 +462,35 @@ def _summarize_labeled_parquet(parquet: Path, label_root: Path) -> dict | None:
             "verdict": verdict,
             "parquet": str(parquet),
             "has_task_index": False,
+            "has_is_positive": False,
             "pos_frames": 0,
             "neg_frames": 0,
             "pos_pct": None,
             "pos_mean_adv": None,
             "neg_mean_adv": None,
         }
-        if "task_index" in table.column_names:
-            ti = table["task_index"].to_numpy(zero_copy_only=False).astype(np.int32, copy=False)
-            pos = ti == 1
-            neg = ti == 0
-            n_pos = int(pos.sum())
-            n_neg = int(neg.sum())
-            out["has_task_index"] = True
+
+        def _fill_pos_stats(pos_mask: np.ndarray) -> None:
+            neg_mask = ~pos_mask
+            n_pos = int(pos_mask.sum())
+            n_neg = int(neg_mask.sum())
             out["pos_frames"] = n_pos
             out["neg_frames"] = n_neg
             out["pos_pct"] = round(100.0 * n_pos / n, 1) if n else None
-            out["pos_mean_adv"] = round(float(abs_a[pos].mean()), 4) if n_pos else None
-            out["neg_mean_adv"] = round(float(abs_a[neg].mean()), 4) if n_neg else None
+            out["pos_mean_adv"] = round(float(abs_a[pos_mask].mean()), 4) if n_pos else None
+            out["neg_mean_adv"] = round(float(abs_a[neg_mask].mean()), 4) if n_neg else None
+
+        # Prefer termitech/RECAP is_positive; fall back to kai0 AWBC task_index==1.
+        if "is_positive" in table.column_names:
+            ip = table["is_positive"].to_numpy(zero_copy_only=False)
+            pos = np.asarray(ip).astype(bool, copy=False)
+            out["has_is_positive"] = True
+            _fill_pos_stats(pos)
+        if "task_index" in table.column_names:
+            out["has_task_index"] = True
+            if not out["has_is_positive"]:
+                ti = table["task_index"].to_numpy(zero_copy_only=False).astype(np.int32, copy=False)
+                _fill_pos_stats(ti == 1)
         return out
     except Exception as e:  # noqa: BLE001
         return {
@@ -496,7 +552,8 @@ def load_series_from_parquet(parquet_path: Path, columns: list[str]) -> dict:
     cols = {}
     for name in columns:
         if name in table.column_names:
-            cols[name] = [float(x) if x is not None else 0.0 for x in table[name].to_pylist()]
+            # Keep null for missing/NaN so JSON stays valid for the browser.
+            cols[name] = [_json_num(x) for x in table[name].to_pylist()]
     n = table.num_rows
     if "frame_index" not in cols:
         cols["frame_index"] = list(range(n))
@@ -770,16 +827,40 @@ def delete_episode_from_dataset(dataset: Path, episode_index: int, label_dirname
     }
 
 
+_STAGE_GT_FEATURE_SPEC = {
+    "dtype": "float32",
+    "shape": [1],
+    "names": None,
+}
+
+
+def ensure_stage_gt_features(dataset: Path) -> bool:
+    """Declare progress_gt / stage_progress_gt in meta/info.json if missing. Return True if updated."""
+    info_path = dataset / "meta" / "info.json"
+    if not info_path.exists():
+        return False
+    try:
+        info = json.loads(info_path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return False
+    features = info.setdefault("features", {})
+    if not isinstance(features, dict):
+        return False
+    changed = False
+    for key in ("progress_gt", "stage_progress_gt"):
+        if key not in features:
+            features[key] = dict(_STAGE_GT_FEATURE_SPEC)
+            changed = True
+    if changed:
+        info_path.write_text(json.dumps(info, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
+    return changed
+
+
 def write_stage_gt_to_parquet(parquet_path: Path, stage_gt: list[float], progress_gt: list[float]) -> None:
     table = pq.read_table(parquet_path)
     n = table.num_rows
     if len(stage_gt) != n or len(progress_gt) != n:
         raise ValueError(f"length mismatch parquet={n} stage_gt={len(stage_gt)}")
-
-    # backup once
-    bak = parquet_path.with_suffix(parquet_path.suffix + ".pre_stage_gt.bak")
-    if not bak.exists():
-        shutil.copy2(parquet_path, bak)
 
     names = table.column_names
     arrays = []
@@ -1257,7 +1338,12 @@ def make_handler(state: AppState):
             self.wfile.write(body)
 
         def _json(self, code: int, obj):
-            self._send(code, json.dumps(obj).encode("utf-8"), "application/json; charset=utf-8")
+            # allow_nan=False: NaN would break window.fetch().json() in the browser.
+            self._send(
+                code,
+                json.dumps(obj, allow_nan=False).encode("utf-8"),
+                "application/json; charset=utf-8",
+            )
 
         def _meta_payload(self):
             dataset = state.dataset
@@ -1355,6 +1441,7 @@ def make_handler(state: AppState):
                 stage_gt = compute_stage_progress_gt(n, splits)
                 prog_gt = compute_progress_gt(n)
                 write_stage_gt_to_parquet(Path(meta["parquet"]), stage_gt, prog_gt)
+                ensure_stage_gt_features(dataset)
                 data = load_annotations(dataset)
                 data.setdefault("episodes", {})
                 data["episodes"][str(ep_idx)] = {
@@ -1372,7 +1459,6 @@ def make_handler(state: AppState):
                         "episode_index": ep_idx,
                         "splits": splits,
                         "parquet": meta["parquet"],
-                        "backup": meta["parquet"] + ".pre_stage_gt.bak",
                         "stage_progress_gt_preview": stage_gt[:: max(1, n // 20)],
                     },
                 )
@@ -1552,7 +1638,11 @@ def make_handler(state: AppState):
                 self._json(
                     200,
                     {
-                        "datasets": discover_datasets(state.roots, extra=state.dataset),
+                        "datasets": discover_datasets(
+                            state.roots,
+                            extra=state.dataset,
+                            extras=state.extra_datasets,
+                        ),
                         "current": str(state.dataset),
                         "label_dirname": state.label_dirname,
                     },
@@ -1685,6 +1775,7 @@ def make_handler(state: AppState):
                         "absolute_advantage",
                         "relative_advantage",
                         "task_index",
+                        "is_positive",
                     ],
                 )
                 video_rel = f"videos/{meta['chunk']}/{camera}/episode_{ep_idx:06d}.mp4"
@@ -1790,7 +1881,7 @@ def main():
     state = AppState(dataset, args.label_dirname, args.camera, roots)
     # Resolve label dir against what actually exists on disk (e.g. 30000 → 10000 after merge).
     state.select(state.dataset, args.label_dirname)
-    catalogs = discover_datasets(state.roots, extra=state.dataset)
+    catalogs = discover_datasets(state.roots, extra=state.dataset, extras=state.extra_datasets)
     print(f"roots        : {[str(r) for r in state.roots]}")
     print(f"datasets     : {len(catalogs)} → {[d['id'] for d in catalogs]}")
     print(f"dataset      : {state.dataset}")
