@@ -1,0 +1,33 @@
+---
+description: >-
+  Frontend / UI / webpage design, redesign, polish, or visual refresh.
+  Auto-use the design skill pipeline when building or restyling web UIs,
+  dashboards, annotation tools, landing pages, or HTML/CSS/React surfaces.
+  Also covers interaction structure: button placement, entry points, navigation IA,
+  Jobs-to-Be-Done, and UX flows.
+alwaysApply: false
+---
+
+# Frontend design skill pipeline
+
+When creating, redesigning, or visually refreshing a webpage / product UI, **automatically** run this pipeline (read each skill’s `SKILL.md` first):
+
+1. **Jobs to Be Done** (`~/.agents/skills/jobs-to-be-done`) — name the job (When / I want / so I can), three dimensions, Little vs Big Hire; one primary job per screen.
+2. **UX Flows** (`~/.agents/skills/ux-flows`) — task analysis → mermaid flow (happy path ≤5) → screen map; first-value early; error/recovery edges.
+3. **UI UX Pro Max** (`~/.agents/skills/ui-ux-pro-max`) — pick style, palette, fonts; prefer `--design-system` (+ `--persist` into the project when useful).
+4. **Information Architecture** (`~/.agents/skills/information-architecture`) — structure: navigation, entry points, page hierarchy (aligned to the flow).
+5. **UX Heuristics** (`~/.agents/skills/ux-heuristics`) — usability: where primary actions go, clarity of labels, cognitive load, consistency.
+6. **Frontend Design** (`~/.agents/skills/frontend-design`) — implement a distinctive, subject-grounded UI from that system.
+7. **Interaction Design** (`~/.agents/skills/interaction-design`) — motion, feedback, loading/empty states, microinteractions that support the task.
+8. **Impeccable** (`~/.agents/skills/impeccable`) — Operate mode for tools/dashboards; polish hierarchy, density, craft floor.
+9. **Web Design Guidelines** (`~/.agents/skills/web-design-guidelines`) — a11y, focus, forms, performance, UX checklist before finishing.
+
+## Defaults
+
+- Tools / dashboards / annotation UIs → **Operate**: keep behavior; refresh tokens, type, focus, density, and control placement. Don’t invent marketing chrome.
+- Marketing / landing → Persuade / Frontend Design boldness is OK.
+- Settle **job → flow → primary action** (steps 1–2, then 4–5) before visual tokens when the layout/IA is unclear.
+- Persist brief JTBD + flow notes under the project design-system (or `docs/ux/`) when useful.
+- Preserve existing product logic, APIs, and copy unless the user asks to change them.
+- Verify in the browser when possible (dark + light if both exist).
+- Do **not** wait for the user to name these skills; invoke the pipeline whenever the task is clearly UI/visual or interaction/IA.

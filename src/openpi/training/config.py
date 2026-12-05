@@ -1735,6 +1735,61 @@ _CONFIGS = [
         batch_size=128,  # 4x A100
         wandb_enabled=True,  # WANDB_MODE=offline at launch
     ),
+    # Continue from clothes_d1124@15000.
+    # new70% blue_purple_1202 + old30% keep d1124 ratio (45:45:70:70:70).
+    # Weights 45:45:70:70:70:700.
+    TrainConfig(
+        name="pi05_flatten_fold_clothes_d1202",
+        model=pi0_config.Pi0Config(pi05=True),
+        data=LerobotAgilexDataConfig(
+            repo_id="/home/kian/kai0/data/FlattenFold/base",
+            default_prompt="Flatten and fold the cloth.",
+            use_delta_joint_actions=False,
+            mixtures=(
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_clothes_lerobot_base",
+                    weight=45.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/kai0_dagger_human_lerobot_1106_1110_1117",
+                    weight=45.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_blue_purple_1124_lerobot",
+                    weight=70.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_blue_white_11_16_lerobot",
+                    weight=70.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/kai0_dagger_flatten_fold_clothes_1119_human_lerobot",
+                    weight=70.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_blue_purple_1202_lerobot",
+                    weight=700.0,
+                ),
+            ),
+        ),
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "/home/kian/kai0/checkpoints/pi05_flatten_fold_clothes_d1202/my_fold_clothes_d1202/12500/params"
+        ),
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=500,
+            peak_lr=5e-6,
+            decay_steps=30_000,
+            decay_lr=1e-6,
+        ),
+        num_train_steps=30_000,
+        save_interval=2500,
+        keep_period=5_000,
+        num_workers=8,
+        # 64 OOM'd on 2xA100-80G; keep 32/GPU with FSDP.
+        batch_size=32,
+        fsdp_devices=2,
+        wandb_enabled=True,  # WANDB_MODE=offline at launch
+    ),
     # Socks-only continue from clothes_d1124@15000. New prompt; no clothes replay.
     TrainConfig(
         name="pi05_flatten_fold_socks_base",

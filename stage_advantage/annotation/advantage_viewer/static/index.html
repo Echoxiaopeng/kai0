@@ -14,172 +14,193 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="/static/vendor/chart.umd.min.js"></script>
   <style>
     :root,
     html[data-theme="dark"] {
-      --bg: #0f1419;
-      --bg-deep: #0a0e14;
-      --panel: #1a2332;
-      --panel-2: #121820;
-      --hover: #243044;
-      --active: #1e2a3c;
-      --border: #2d3a4d;
-      --line: #2d3a4d;
-      --text: #e7ecf3;
-      --muted: #8b9bb4;
-      --chart-fg: #c5d0e0;
-      --accent: #3d9cf0;
-      --ok: #3ecf8e;
-      --weak: #f0b429;
-      --warn: #f0b429;
-      --bad: #f07178;
-      --danger: #f07178;
-      --purple: #b57bff;
-      --btn-bg: #243044;
-      --btn-primary: #1e4d7a;
+      --bg: #111318;
+      --bg-deep: #0b0d11;
+      --panel: #1a1d24;
+      --panel-2: #23272f;
+      --hover: #2a303a;
+      --active: #2e3642;
+      --border: #2e333d;
+      --line: #2e333d;
+      --text: #e5e7eb;
+      --muted: #a1a1aa;
+      --chart-fg: #cbd5e1;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --weak: #fbbf24;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --danger: #f87171;
+      --stage: #a78bfa;
+      --btn-bg: #2a303a;
+      --btn-primary: #0c4a6e;
       --btn-danger: #4a2228;
-      --btn-ok: #1a3d30;
-      --track: #3a4a63;
-      --radius: 10px;
-      --shadow: 0 12px 40px rgba(0,0,0,.35);
-      --topbar-bg: rgba(26,35,50,.92);
-      --body-grad:
-        radial-gradient(1200px 500px at 12% -10%, rgba(61,156,240,.12), transparent 55%),
-        radial-gradient(900px 420px at 88% 0%, rgba(62,207,142,.07), transparent 50%),
-        linear-gradient(180deg, #0e131a 0%, var(--bg) 40%, #0c1016 100%);
-      --controls-fade: linear-gradient(180deg, rgba(18,24,32,.55), transparent 28%);
-      --ui-font: clamp(11px, 0.25vw + 10px, 13px);
-      --ui-pad: clamp(6px, 0.5vw, 10px);
+      --btn-ok: #14352c;
+      --track: #3a4150;
+      --ring: #38bdf8;
+      --aoi: #fbbf24;
+      --radius: 8px;
+      --shadow: 0 8px 24px rgba(0,0,0,.42);
+      --topbar-bg: color-mix(in srgb, var(--panel) 92%, transparent);
+      --body-grad: linear-gradient(180deg, #12151b 0%, var(--bg) 48%, #0e1015 100%);
+      --controls-fade: linear-gradient(180deg, color-mix(in srgb, var(--panel-2) 70%, transparent), transparent 32%);
+      --ui-font: 13px;
+      --ui-pad: 10px;
+      --font-ui: "Fira Sans", "Noto Sans SC", system-ui, sans-serif;
+      --font-data: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --dur: 180ms;
       color-scheme: dark;
     }
     html[data-theme="light"] {
-      --bg: #e8eef5;
-      --bg-deep: #dce5f0;
-      --panel: #f7f9fc;
-      --panel-2: #eef3f9;
-      --hover: #d9e4f2;
-      --active: #cfe0f4;
-      --border: #b7c5d8;
-      --line: #b7c5d8;
-      --text: #1a2433;
-      --muted: #5a6b82;
-      --chart-fg: #2a3a50;
-      --accent: #1a7fd4;
-      --ok: #1f9a62;
-      --weak: #c48a12;
-      --warn: #c48a12;
-      --bad: #d0454c;
-      --danger: #d0454c;
-      --purple: #7b4fc9;
-      --btn-bg: #e2ebf6;
-      --btn-primary: #c8dff5;
-      --btn-danger: #f3d4d6;
-      --btn-ok: #cfeade;
-      --track: #a8b8cc;
-      --shadow: 0 12px 32px rgba(26,36,51,.12);
-      --topbar-bg: rgba(247,249,252,.94);
-      --body-grad:
-        radial-gradient(1200px 500px at 12% -10%, rgba(26,127,212,.10), transparent 55%),
-        radial-gradient(900px 420px at 88% 0%, rgba(31,154,98,.07), transparent 50%),
-        linear-gradient(180deg, #eef3f9 0%, var(--bg) 45%, #e2eaf3 100%);
-      --controls-fade: linear-gradient(180deg, rgba(238,243,249,.9), transparent 28%);
+      --bg: #eef1f6;
+      --bg-deep: #dde3ec;
+      --panel: #f8fafc;
+      --panel-2: #eef2f7;
+      --hover: #e2e8f0;
+      --active: #d7e3f0;
+      --border: #c5cedb;
+      --line: #c5cedb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --chart-fg: #334155;
+      --accent: #0284c7;
+      --ok: #059669;
+      --weak: #b45309;
+      --warn: #b45309;
+      --bad: #dc2626;
+      --danger: #dc2626;
+      --stage: #7c3aed;
+      --btn-bg: #e2e8f0;
+      --btn-primary: #bae6fd;
+      --btn-danger: #fecaca;
+      --btn-ok: #bbf7d0;
+      --track: #94a3b8;
+      --ring: #0284c7;
+      --aoi: #d97706;
+      --shadow: 0 8px 20px rgba(15,23,42,.10);
+      --topbar-bg: color-mix(in srgb, var(--panel) 94%, transparent);
+      --body-grad: linear-gradient(180deg, #f3f6fa 0%, var(--bg) 50%, #e8edf4 100%);
+      --controls-fade: linear-gradient(180deg, color-mix(in srgb, var(--panel-2) 92%, transparent), transparent 32%);
       color-scheme: light;
     }
     * { box-sizing: border-box; }
     html { font-size: var(--ui-font); height: 100%; }
     body {
       margin: 0;
-      font-family: "IBM Plex Sans", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+      font-family: var(--font-ui);
       color: var(--text);
       height: 100vh; height: 100dvh;
       overflow: hidden;
       display: flex; flex-direction: column;
       background: var(--body-grad);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--text); }
+    .skip-link {
+      position: absolute; left: 8px; top: 8px; z-index: 1000;
+      padding: 8px 12px; border-radius: 6px;
+      background: var(--accent); color: #0f172a; font-weight: 600;
+      transform: translateY(-120%);
+      transition: transform var(--dur);
+    }
+    .skip-link:focus { transform: translateY(0); outline: 2px solid var(--ring); outline-offset: 2px; }
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
     }
     button, select, input, textarea { font: inherit; color: inherit; }
     button {
       background: var(--btn-bg); color: var(--text);
-      border: 1px solid var(--border); border-radius: 5px;
-      padding: 5px 9px; cursor: pointer;
-      transition: border-color .12s, background .12s, color .12s;
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 10px; min-height: 30px; cursor: pointer;
+      transition: border-color var(--dur), background var(--dur), color var(--dur);
     }
-    button:hover { border-color: var(--accent); background: var(--hover); }
-    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
-      outline: none; border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
+    button:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); background: var(--hover); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    select:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 1px var(--ring);
+    }
+    .ep-list, .controls {
+      scrollbar-width: thin;
+      scrollbar-color: var(--track) transparent;
+    }
+    .ep-list::-webkit-scrollbar, .controls::-webkit-scrollbar { width: 8px; }
+    .ep-list::-webkit-scrollbar-thumb, .controls::-webkit-scrollbar-thumb {
+      background: var(--track); border-radius: 999px;
     }
 
     /* —— header —— */
     header.topbar {
       flex: 0 0 auto;
       display: grid;
-      gap: 6px;
-      padding: 6px var(--ui-pad) 8px;
+      gap: 8px;
+      padding: 8px var(--ui-pad) 10px;
       border-bottom: 1px solid var(--border);
       background: var(--topbar-bg);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
     }
-    .theme-btns {
-      display: flex; gap: 4px; padding: 2px;
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px;
+    .theme-btns, .modes {
+      display: flex; gap: 2px; padding: 2px;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
     }
-    .theme-btns button {
-      border-radius: 999px; border-color: transparent; background: transparent;
-      padding: 4px 10px; font-size: 0.78rem;
+    .theme-btns button, .modes button {
+      border-radius: 6px; border-color: transparent; background: transparent;
+      padding: 5px 11px; font-size: 0.85rem; font-weight: 500;
     }
-    .theme-btns button.active {
-      background: var(--btn-primary); border-color: var(--accent); color: var(--text);
+    .theme-btns button.active, .modes button.active {
+      background: var(--btn-primary); border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      color: var(--text);
     }
-    html[data-theme="dark"] .theme-btns button.active { color: #fff; }
-    html[data-theme="light"] .modes button.active { color: var(--text); }
+    html[data-theme="dark"] .theme-btns button.active,
+    html[data-theme="dark"] .modes button.active { color: #f8fafc; }
     .topbar-row {
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0;
     }
     .brand {
-      display: flex; align-items: center; gap: 8px; flex: 0 0 auto;
+      display: flex; align-items: center; gap: 9px; flex: 0 0 auto;
     }
     .brand-mark {
-      width: 22px; height: 22px; border-radius: 7px;
-      background: linear-gradient(145deg, #3d9cf0, #1e4d7a 55%, #3ecf8e);
-      box-shadow: 0 0 0 1px rgba(61,156,240,.35), inset 0 1px 0 rgba(255,255,255,.25);
+      width: 22px; height: 22px; border-radius: 6px;
+      background:
+        linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 35%, #0c4a6e) 58%, var(--ok) 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
     }
     .brand h1 {
-      margin: 0; font-size: 0.95rem; font-weight: 600; letter-spacing: .01em;
+      margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.02em;
+      text-wrap: balance;
     }
     .brand .sub {
-      display: block; font-size: 0.7rem; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .08em; font-weight: 500;
-    }
-    .modes { display: flex; gap: 4px; padding: 2px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; }
-    .modes button {
-      border-radius: 999px; border-color: transparent; background: transparent;
-      padding: 4px 12px; font-size: 0.82rem;
-    }
-    .modes button.active {
-      background: var(--btn-primary); border-color: var(--accent); color: #fff;
+      display: block; font-size: 0.72rem; color: var(--muted); font-weight: 500;
     }
     .meta {
       color: var(--muted); font-size: 0.82rem;
       max-width: min(46vw, 560px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       font-variant-numeric: tabular-nums;
+      font-family: var(--font-data);
     }
     #badge-box {
       display: inline-flex; align-items: center; gap: 5px;
       max-width: min(40vw, 520px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      font-size: 0.72rem; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.75rem; padding: 4px 10px; border-radius: 6px;
       border: 1px solid var(--border); background: var(--panel-2); color: var(--muted);
       font-variant-numeric: tabular-nums;
+      font-family: var(--font-data);
     }
     #badge-box b { color: var(--text); font-weight: 600; }
-    .nav { display: flex; gap: 6px; margin-left: auto; }
+    .nav { display: flex; gap: 6px; margin-left: auto; align-items: center; }
     .ds-pick {
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0;
     }
-    .ds-pick label {
-      font-size: 0.7rem; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .06em;
+    .ds-pick label, .tools label {
+      font-size: 0.75rem; color: var(--muted); font-weight: 500;
     }
     .ds-pick select,
     .ds-pick input[type=text],
@@ -187,12 +208,12 @@
     .review textarea {
       background: var(--panel-2); color: var(--text);
       border: 1px solid var(--border); border-radius: 6px;
-      padding: 5px 8px;
+      padding: 6px 8px; min-height: 30px;
     }
     .ds-pick select { max-width: 280px; }
     .ds-pick input[type=text] {
       width: min(42vw, 380px);
-      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--font-data);
       font-size: 0.82rem;
     }
 
@@ -200,7 +221,7 @@
     .layout {
       flex: 1 1 auto; min-height: 0;
       display: grid;
-      grid-template-columns: minmax(200px, 260px) 1fr;
+      grid-template-columns: minmax(210px, 250px) 1fr;
       gap: 8px;
       padding: 8px var(--ui-pad) var(--ui-pad);
       overflow: hidden;
@@ -216,59 +237,79 @@
     }
     .side-head {
       flex: 0 0 auto;
-      padding: 8px 10px 6px;
+      padding: 10px 10px 8px;
       border-bottom: 1px solid var(--border);
     }
     .side-head h2 {
-      margin: 0 0 6px;
-      font-size: 0.72rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+      margin: 0 0 8px;
+      font-size: 0.82rem; font-weight: 600; color: var(--text);
     }
     .filters { display: flex; flex-wrap: wrap; gap: 4px; }
     .filters button {
-      border-radius: 999px; padding: 3px 8px; font-size: 0.75rem;
+      border-radius: 6px; padding: 4px 9px; font-size: 0.75rem; min-height: 28px;
       background: var(--panel-2);
     }
     .filters button.active {
-      border-color: var(--accent); background: var(--btn-primary); color: #fff;
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      background: var(--btn-primary); color: #f8fafc;
     }
+    html[data-theme="light"] .filters button.active { color: var(--text); }
     .ep-list {
       overflow: auto; flex: 1; min-height: 0;
-      padding: 6px; display: flex; flex-direction: column; gap: 3px;
+      padding: 6px; display: flex; flex-direction: column; gap: 2px;
     }
     .ep {
       width: 100%; text-align: left;
       background: transparent; border: 1px solid transparent;
       border-radius: 6px; color: var(--text);
       padding: 7px 8px; cursor: pointer;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 52px;
     }
     .ep:hover { background: var(--hover); }
     .ep.selected {
       background: var(--active);
-      border-color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+      box-shadow: inset 3px 0 0 var(--accent);
     }
     .ep .row1 { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
     .ep .title {
       font-size: 0.88rem; font-weight: 600;
       font-variant-numeric: tabular-nums;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-family: var(--font-data);
     }
     .tag {
       font-size: 0.68rem; padding: 1px 6px; border-radius: 4px;
-      text-transform: uppercase; letter-spacing: .03em; border: 1px solid transparent;
+      font-weight: 600; letter-spacing: .01em; border: 1px solid transparent;
+      font-family: var(--font-data);
     }
-    .tag.likely_ok,.tag.written,.tag.ok,.tag.pass { background: rgba(62,207,142,.14); color: var(--ok); border-color: rgba(62,207,142,.28); }
-    .tag.weak_ok,.tag.draft,.tag.weak { background: rgba(240,180,41,.14); color: var(--weak); border-color: rgba(240,180,41,.28); }
-    .tag.suspicious,.tag.todo,.tag.error,.tag.bad,.tag.fail { background: rgba(240,113,120,.14); color: var(--bad); border-color: rgba(240,113,120,.28); }
-    .tag.has_gt { background: rgba(181,123,255,.14); color: var(--purple); border-color: rgba(181,123,255,.28); }
-    .tag.pos { background: rgba(62,207,142,.18); color: #6ee7a8; }
-    .tag.neg { background: rgba(240,113,120,.12); color: #f0a0a0; }
-    .tag.disc { background: rgba(61,156,240,.16); color: #9bbcff; border-color: rgba(61,156,240,.28); }
+    .tag.likely_ok,.tag.written,.tag.ok,.tag.pass {
+      background: color-mix(in srgb, var(--ok) 16%, transparent);
+      color: var(--ok); border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+    }
+    .tag.weak_ok,.tag.draft,.tag.weak {
+      background: color-mix(in srgb, var(--weak) 16%, transparent);
+      color: var(--weak); border-color: color-mix(in srgb, var(--weak) 30%, transparent);
+    }
+    .tag.suspicious,.tag.todo,.tag.error,.tag.bad,.tag.fail {
+      background: color-mix(in srgb, var(--bad) 16%, transparent);
+      color: var(--bad); border-color: color-mix(in srgb, var(--bad) 30%, transparent);
+    }
+    .tag.has_gt {
+      background: color-mix(in srgb, var(--stage) 16%, transparent);
+      color: var(--stage); border-color: color-mix(in srgb, var(--stage) 30%, transparent);
+    }
+    .tag.pos { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+    .tag.neg { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
+    .tag.disc {
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent); border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+    }
     .ep .tags { display: flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; }
     .ep .stats { font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
 
-    .readout .c-disc-pos { color: #6ee7a8; }
-    .readout .c-disc-neg { color: #f0a0a0; }
+    .readout .c-disc-pos { color: var(--ok); }
+    .readout .c-disc-neg { color: var(--bad); }
     .readout .c-disc-miss { color: var(--muted); }
 
     .viz-stack {
@@ -281,16 +322,15 @@
     .video-wrap {
       background: var(--bg-deep);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       overflow: hidden;
       min-height: 0; height: 100%;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
     }
     video { width: 100%; height: 100%; object-fit: contain; background: var(--bg-deep); }
     .chart-wrap {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 6px 8px 2px;
       min-height: 0; height: 100%; position: relative;
     }
@@ -306,105 +346,231 @@
     }
     .controls-section-label {
       margin: 2px 0 0;
-      font-size: 0.68rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+      font-size: 0.78rem; font-weight: 600; color: var(--text);
     }
+    .job-rail {
+      display: grid; gap: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel-2) 88%, transparent);
+    }
+    .job-statement {
+      font-size: 0.78rem; line-height: 1.45; color: var(--muted);
+    }
+    .job-statement strong { color: var(--text); font-weight: 600; }
+    .flow-steps {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+    }
+    .flow-steps li {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted); font-size: 0.72rem; font-weight: 500;
+    }
+    .flow-steps li .n {
+      font-family: var(--font-data); font-variant-numeric: tabular-nums;
+      color: var(--accent); font-weight: 600;
+    }
+    .flow-steps li.active {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      color: var(--text);
+      background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+    }
+    .flow-steps li.done {
+      border-color: color-mix(in srgb, var(--ok) 40%, var(--border));
+      color: var(--ok);
+    }
+    .job-progress-row {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      font-size: 0.75rem; color: var(--muted);
+      font-variant-numeric: tabular-nums; font-family: var(--font-data);
+    }
+    .job-progress-row .bar {
+      flex: 1 1 120px; max-width: 280px; height: 6px;
+      border-radius: 999px; background: var(--track); overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .job-progress-row .bar > i {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--ok), var(--accent));
+      transition: width var(--dur) ease-out;
+    }
+    .flow-next {
+      display: none; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 6px 8px; border-radius: 6px;
+      border: 1px solid color-mix(in srgb, var(--ok) 40%, var(--border));
+      background: color-mix(in srgb, var(--ok) 8%, transparent);
+      font-size: 0.78rem; color: var(--text);
+    }
+    .flow-next.show { display: flex; }
+    .flow-next button { font-weight: 600; }
     .scrub {
-      display: grid; grid-template-columns: 72px 1fr 64px;
-      gap: 10px; align-items: center;
+      display: grid;
+      grid-template-columns: auto 72px minmax(120px,1fr) 64px auto;
+      gap: 8px; align-items: center;
       font-size: 0.82rem; color: var(--muted);
       font-variant-numeric: tabular-nums;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-family: var(--font-data);
+    }
+    .scrub .ep-nav {
+      display: flex; gap: 4px;
+    }
+    .scrub .ep-nav button {
+      min-width: 36px; padding: 5px 8px; font-weight: 600;
+    }
+    #ep-current-hint {
+      justify-self: end; white-space: nowrap; font-weight: 600; color: var(--text);
     }
     input[type=range] {
       -webkit-appearance: none; appearance: none;
-      width: 100%; height: 22px; margin: 0; background: transparent; cursor: pointer;
+      width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer;
     }
     input[type=range]::-webkit-slider-runnable-track {
-      height: 8px; border-radius: 999px; background: var(--track);
+      height: 6px; border-radius: 999px; background: var(--track);
     }
     input[type=range]::-webkit-slider-thumb {
       -webkit-appearance: none; appearance: none;
-      width: 14px; height: 14px; margin-top: -3px; border-radius: 50%;
-      background: var(--accent); border: 2px solid var(--bg-deep);
-      box-shadow: 0 0 0 1px rgba(61,156,240,.45);
+      width: 14px; height: 14px; margin-top: -4px; border-radius: 50%;
+      background: var(--aoi); border: 2px solid var(--bg-deep);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--aoi) 45%, transparent);
     }
     input[type=range]::-moz-range-track {
-      height: 8px; border-radius: 999px; background: var(--track); border: 0;
+      height: 6px; border-radius: 999px; background: var(--track); border: 0;
     }
     input[type=range]::-moz-range-thumb {
       width: 14px; height: 14px; border-radius: 50%;
-      background: var(--accent); border: 2px solid var(--bg-deep);
+      background: var(--aoi); border: 2px solid var(--bg-deep);
     }
     .readout {
       display: flex; flex-wrap: wrap; gap: 8px 14px;
       font-size: 0.82rem; color: var(--muted);
-      padding: 6px 8px; border-radius: 6px;
+      padding: 7px 9px; border-radius: 6px;
       background: var(--panel-2); border: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-family: var(--font-data);
     }
     .readout .v { color: var(--text); font-weight: 600; }
     .readout .c-abs { color: var(--accent); }
     .readout .c-aadv { color: var(--ok); }
     .readout .c-radv { color: var(--warn); }
-    .readout .c-stage { color: var(--purple); }
-    .review, .ann-bar, .tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .readout .c-stage { color: var(--stage); }
+    #panel-review, #panel-annotate {
+      display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%;
+    }
+    .action-primary, .tool-group-body, .tools {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    }
+    .action-primary {
+      padding: 8px; border-radius: 8px;
+      background: var(--panel-2); border: 1px solid var(--border);
+    }
+    .action-primary .mark-ok {
+      border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+      background: var(--btn-ok); font-weight: 600; min-height: 34px; padding: 7px 14px;
+    }
+    .action-primary .mark-bad {
+      border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+      background: var(--btn-danger); color: var(--danger); font-weight: 600; min-height: 34px; padding: 7px 14px;
+    }
+      .action-primary .cta-main {
+      font-weight: 600; font-size: 0.92rem; min-height: 36px; padding: 8px 16px;
+    }
     .review textarea {
       flex: 1; min-width: 180px; min-height: 40px; max-height: 72px;
     }
-    .tools {
-      padding: 8px 0 0; border-top: 1px dashed var(--border);
-      margin-top: 2px; width: 100%;
+    .tool-group {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--panel-2) 55%, transparent);
+      overflow: hidden;
     }
-    .tools label {
-      font-size: 0.7rem; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .05em;
+    .tool-group > summary {
+      list-style: none; cursor: pointer;
+      padding: 8px 10px; font-size: 0.82rem; font-weight: 600;
+      color: var(--text); user-select: none;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tool-group > summary::-webkit-details-marker { display: none; }
+    .tool-group > summary::before {
+      content: "▸"; color: var(--muted); font-size: 0.75rem; width: 0.9em;
+    }
+    .tool-group[open] > summary::before { content: "▾"; }
+    .tool-group > summary .sub {
+      color: var(--muted); font-weight: 500; font-size: 0.75rem;
+    }
+    .tool-group-body {
+      padding: 0 10px 10px; width: 100%;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    .danger-zone {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      padding: 8px 10px; border-radius: 8px;
+      border: 1px dashed color-mix(in srgb, var(--danger) 40%, var(--border));
+      background: color-mix(in srgb, var(--danger) 6%, transparent);
     }
     #relabel-model { max-width: 260px; }
     #relabel-gpu { min-width: 160px; max-width: 280px; }
     #relabel-outdir { min-width: 140px; max-width: 220px; }
     .progress {
-      flex: 1 1 180px; max-width: 420px; height: 10px;
+      flex: 1 1 180px; max-width: 420px; height: 8px;
       background: var(--panel-2); border: 1px solid var(--border);
       border-radius: 999px; overflow: hidden;
     }
     .progress > i {
       display: block; height: 100%; width: 0%;
       background: linear-gradient(90deg, var(--ok), var(--accent));
+      transition: width var(--dur) ease-out;
     }
-    .hint { color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
+    .hint { color: var(--muted); font-size: 0.78rem; line-height: 1.4; }
     #relabel-hint { flex: 1 1 200px; min-width: 0; word-break: break-word; }
-    .split-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .split-list { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
     .split-chip {
-      background: color-mix(in srgb, var(--purple) 14%, transparent);
-      border: 1px solid color-mix(in srgb, var(--purple) 45%, transparent);
-      color: var(--purple); border-radius: 999px; padding: 3px 8px; font-size: 0.82rem;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      background: color-mix(in srgb, var(--stage) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--stage) 45%, transparent);
+      color: var(--stage); border-radius: 6px; padding: 3px 8px; font-size: 0.82rem;
+      font-family: var(--font-data);
     }
-    .split-chip button { border: 0; background: transparent; color: var(--danger); cursor: pointer; margin-left: 4px; padding: 0 2px; }
+    .split-chip button {
+      border: 0; background: transparent; color: var(--danger); cursor: pointer;
+      margin-left: 4px; padding: 0 2px; min-height: 0;
+    }
     .primary { border-color: color-mix(in srgb, var(--ok) 55%, transparent) !important; background: var(--btn-ok) !important; }
     .warn { border-color: color-mix(in srgb, var(--warn) 55%, transparent) !important; background: color-mix(in srgb, var(--warn) 12%, transparent) !important; }
     .danger { border-color: color-mix(in srgb, var(--danger) 55%, transparent) !important; background: var(--btn-danger) !important; color: var(--danger) !important; }
-    html[data-theme="light"] .tag.pos { color: #0f7a4a; }
-    html[data-theme="light"] .tag.neg { color: #a0333a; }
-    html[data-theme="light"] .tag.disc { color: #145a9c; }
-    html[data-theme="light"] .readout .c-disc-pos { color: #0f7a4a; }
-    html[data-theme="light"] .readout .c-disc-neg { color: #a0333a; }
+    @media (max-width: 720px) {
+      .scrub { grid-template-columns: auto 1fr auto; }
+      .scrub #frame-label, .scrub #time-label { display: none; }
+    }
     kbd {
       display: inline-block; margin-left: 4px; padding: 0 5px;
       border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px;
       background: var(--panel-2); color: var(--chart-fg);
-      font: 0.78rem/1.4 "IBM Plex Mono", ui-monospace, monospace; vertical-align: 1px;
+      font: 0.78rem/1.4 var(--font-data); vertical-align: 1px;
     }
     @media (max-width: 960px) {
       .layout { grid-template-columns: 1fr; }
       .viz-stack { grid-template-columns: 1fr; min-height: 280px; }
       aside.ep-side { max-height: 28vh; }
+      .meta { max-width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .progress > i { transition: none; }
     }
   </style>
 </head>
 <body tabindex="-1">
+  <a class="skip-link" href="#main-viewer">跳到主视图</a>
   <header class="topbar">
     <div class="topbar-row">
       <div class="brand">
@@ -414,98 +580,127 @@
           <span class="sub">Stage GT · Review</span>
         </div>
       </div>
-      <div class="modes">
-        <button id="mode-review" class="active">检查 advantage</button>
-        <button id="mode-annotate">标注 stage</button>
+      <div class="modes" role="tablist" aria-label="工作模式">
+        <button type="button" id="mode-review" class="active" role="tab" aria-selected="true">检查 advantage</button>
+        <button type="button" id="mode-annotate" role="tab" aria-selected="false">标注 stage</button>
       </div>
-      <div class="meta" id="meta">loading…</div>
-      <span id="badge-box"></span>
+      <div class="meta" id="meta" aria-live="polite">loading…</div>
+      <span id="badge-box" aria-live="polite"></span>
       <div class="nav">
-        <div class="theme-btns" title="白天 / 黑暗">
-          <button type="button" data-theme="light" id="btn-theme-light">白天</button>
-          <button type="button" data-theme="dark" id="btn-theme-dark" class="active">黑暗</button>
+        <div class="theme-btns" role="group" aria-label="主题">
+          <button type="button" data-theme="light" id="btn-theme-light" aria-pressed="false">白天</button>
+          <button type="button" data-theme="dark" id="btn-theme-dark" class="active" aria-pressed="true">黑暗</button>
         </div>
-        <button id="prev">← prev</button>
-        <button id="next">next →</button>
+        <button type="button" id="prev" aria-label="上一个 episode">上一个</button>
+        <button type="button" id="next" aria-label="下一个 episode">下一个</button>
       </div>
     </div>
     <div class="topbar-row">
       <div class="ds-pick">
         <label for="dataset-select">数据集</label>
         <select id="dataset-select"></select>
-        <label for="label-select">labels</label>
+        <label for="label-select">标签目录</label>
         <select id="label-select"></select>
         <label for="dataset-path">路径</label>
-        <input id="dataset-path" type="text" placeholder="/path/to/lerobot_dataset" spellcheck="false" />
+        <input id="dataset-path" type="text" placeholder="/path/to/lerobot_dataset" spellcheck="false" autocomplete="off" />
         <button type="button" id="btn-open-path">打开</button>
       </div>
     </div>
   </header>
   <div class="layout">
-    <aside class="ep-side">
+    <aside class="ep-side" aria-label="Episode 列表">
       <div class="side-head">
         <h2>Episodes</h2>
-        <div class="filters" id="filters"></div>
+        <div class="filters" id="filters" role="group" aria-label="筛选"></div>
       </div>
-      <div class="ep-list" id="ep-list"></div>
+      <div class="ep-list" id="ep-list" role="listbox" aria-label="Episodes"></div>
     </aside>
-    <main class="viewer-main">
+    <main class="viewer-main" id="main-viewer">
       <div class="viz-stack top">
-        <div class="video-wrap"><video id="video" controls playsinline></video></div>
-        <div class="chart-wrap"><canvas id="chart"></canvas></div>
+        <div class="video-wrap"><video id="video" controls playsinline aria-label="当前 episode 视频"></video></div>
+        <div class="chart-wrap"><canvas id="chart" role="img" aria-label="advantage / stage 曲线"></canvas></div>
       </div>
       <div class="controls">
         <div class="scrub">
+          <div class="ep-nav" role="group" aria-label="切换 episode">
+            <button type="button" id="scrub-prev" aria-label="上一个 episode">←</button>
+            <button type="button" id="scrub-next" aria-label="下一个 episode">→</button>
+          </div>
           <span id="frame-label">frame 0</span>
-          <input id="scrub" type="range" min="0" max="0" value="0" />
+          <input id="scrub" type="range" min="0" max="0" value="0" aria-label="帧 scrubber" />
           <span id="time-label">0.00s</span>
+          <span class="hint" id="ep-current-hint" aria-live="polite"></span>
         </div>
-        <div class="readout" id="value-readout">—</div>
+        <div class="readout" id="value-readout" aria-live="polite">—</div>
 
-        <div class="controls-section-label" id="panel-label">Actions</div>
+        <div class="job-rail" id="job-rail" aria-live="polite">
+          <div class="job-statement" id="job-statement"></div>
+          <ol class="flow-steps" id="flow-steps"></ol>
+          <div class="job-progress-row" id="job-progress-row">
+            <span id="job-progress-label">—</span>
+            <div class="bar" aria-hidden="true"><i id="job-progress-bar"></i></div>
+          </div>
+        </div>
+
+        <div class="controls-section-label" id="panel-label">本集判定</div>
         <div id="panel-review" class="review">
-          <button data-mark="pass">标记合理 ✓</button>
-          <button data-mark="fail" title="导出干净数据集时硬剔除">标记不合理 ✗</button>
-          <button data-mark="clear">清除标记</button>
-          <textarea id="note" placeholder="人工备注…"></textarea>
-          <div class="tools" style="width:100%">
-            <button id="btn-export-clean" class="primary">导出干净数据集</button>
-            <button id="btn-export-reset-name" type="button">恢复默认名</button>
-            <label for="export-out-name">新文件夹名</label>
-            <input id="export-out-name" type="text" style="flex:1 1 280px; min-width:200px; max-width:520px" title="导出到源数据集同级目录" />
-            <span class="hint" id="export-hint">不合理(fail)=硬剔除；value 写入新 data/</span>
-            <span class="hint" id="export-path-hint" style="width:100%"></span>
+          <div class="action-primary" role="group" aria-label="本集判定">
+            <button type="button" data-mark="pass" class="mark-ok" title="快捷键 1">标记合理 ✓ <kbd>1</kbd></button>
+            <button type="button" data-mark="fail" class="mark-bad" title="导出干净数据集时硬剔除 · 快捷键 2">标记不合理 ✗ <kbd>2</kbd></button>
+            <button type="button" data-mark="clear">清除标记</button>
+            <textarea id="note" name="note" placeholder="备注（可选）…" spellcheck="true" aria-label="人工备注"></textarea>
           </div>
-          <div class="tools" style="width:100%">
-            <label>模型</label>
-            <select id="relabel-model"></select>
-            <label>范围</label>
-            <select id="relabel-scope">
-              <option value="fail" selected>fail</option>
-              <option value="suspicious">suspicious(+fail)</option>
-              <option value="all">all labeled</option>
-            </select>
-            <label>GPU</label>
-            <select id="relabel-gpu"></select>
-            <button id="btn-refresh-gpus" type="button">刷新GPU</button>
-            <label>输出 dirname</label>
-            <input id="relabel-outdir" type="text" placeholder="自动 data_KAI0_steps_relabel" />
-            <button id="btn-relabel" class="warn">模型重标</button>
-            <button id="btn-relabel-stop" class="danger">停止重标</button>
-            <button id="btn-relabel-status">重标状态</button>
+          <div class="flow-next" id="flow-next" role="status">
+            <span id="flow-next-text">已保存</span>
+            <button type="button" id="btn-next-unmarked" class="primary">下一个未标 →</button>
           </div>
-          <div class="tools" style="width:100%">
-            <div class="progress" title="重标进度"><i id="relabel-bar"></i></div>
-            <span class="hint" id="relabel-hint">进度：—</span>
-          </div>
+          <details class="tool-group">
+            <summary>导出干净数据集 <span class="sub">fail 硬剔除 · value 写入新 data/</span></summary>
+            <div class="tool-group-body">
+              <button id="btn-export-clean" class="primary" type="button">导出</button>
+              <button id="btn-export-reset-name" type="button">恢复默认名</button>
+              <label for="export-out-name">文件夹名</label>
+              <input id="export-out-name" name="export-out-name" type="text" style="flex:1 1 280px; min-width:200px; max-width:520px" title="导出到源数据集同级目录" spellcheck="false" autocomplete="off" />
+              <span class="hint" id="export-hint">fail = 剔除；其余写入新目录</span>
+              <span class="hint" id="export-path-hint" style="width:100%"></span>
+            </div>
+          </details>
+          <details class="tool-group">
+            <summary>模型重标 <span class="sub">对 fail / suspicious 批量重跑</span></summary>
+            <div class="tool-group-body">
+              <label for="relabel-model">模型</label>
+              <select id="relabel-model" name="relabel-model" autocomplete="off"></select>
+              <label for="relabel-scope">范围</label>
+              <select id="relabel-scope" name="relabel-scope" autocomplete="off">
+                <option value="fail" selected>fail</option>
+                <option value="suspicious">suspicious(+fail)</option>
+                <option value="all">all labeled</option>
+              </select>
+              <label for="relabel-gpu">GPU</label>
+              <select id="relabel-gpu" name="relabel-gpu" autocomplete="off"></select>
+              <button id="btn-refresh-gpus" type="button">刷新 GPU</button>
+              <label for="relabel-outdir">输出目录名</label>
+              <input id="relabel-outdir" name="relabel-outdir" type="text" placeholder="自动 data_KAI0_steps_relabel…" spellcheck="false" autocomplete="off" />
+              <button id="btn-relabel" class="warn" type="button">开始重标</button>
+              <button id="btn-relabel-stop" class="danger" type="button">停止</button>
+              <button id="btn-relabel-status" type="button">状态</button>
+              <div class="progress" title="重标进度"><i id="relabel-bar"></i></div>
+              <span class="hint" id="relabel-hint">进度：—</span>
+            </div>
+          </details>
         </div>
 
         <div id="panel-annotate" class="ann-bar" style="display:none">
-          <button id="btn-add-split" class="primary" title="快捷键 Space">设为分界 ▶ <kbd>Space</kbd></button>
-          <button id="btn-clear-splits" class="warn" title="快捷键 C">清空分界 <kbd>C</kbd></button>
-          <button id="btn-write" class="primary" title="快捷键 W">写入 parquet <kbd>W</kbd></button>
-          <button id="btn-delete-ep" class="danger" title="快捷键 Delete：从数据集删除当前 episode">删除本 episode <kbd>Del</kbd></button>
+          <div class="action-primary" role="group" aria-label="标注主操作">
+            <button id="btn-add-split" class="primary cta-main" type="button" title="快捷键 Space">设为分界 <kbd>Space</kbd></button>
+            <button id="btn-write" class="primary cta-main" type="button" title="快捷键 W">写入 parquet <kbd>W</kbd></button>
+            <button id="btn-clear-splits" class="warn" type="button" title="快捷键 C">清空分界 <kbd>C</kbd></button>
+          </div>
           <div class="split-list" id="split-list"></div>
+          <div class="danger-zone">
+            <button id="btn-delete-ep" class="danger" type="button" title="快捷键 Delete：删除后会重编号后续 episode">删除本 episode <kbd>Del</kbd></button>
+            <span class="hint">删除后后续 ep 会重编号，不可恢复</span>
+          </div>
         </div>
 
         <div class="hint" id="hint"></div>
@@ -805,7 +1000,9 @@ function currentTheme(){
 function syncThemeButtons(){
   const theme = currentTheme();
   document.querySelectorAll('.theme-btns button[data-theme]').forEach(btn=>{
-    btn.classList.toggle('active', btn.dataset.theme === theme);
+    const on = btn.dataset.theme === theme;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
 }
 
@@ -968,8 +1165,12 @@ function setupModeButtons(){
   document.querySelectorAll('.theme-btns button[data-theme]').forEach(btn=>{
     btn.onclick = ()=>applyTheme(btn.dataset.theme);
   });
-  $('prev').onclick = ()=>shiftEpisode(-1);
-  $('next').onclick = ()=>shiftEpisode(1);
+  const goPrev = ()=>shiftEpisode(-1);
+  const goNext = ()=>shiftEpisode(1);
+  $('prev').onclick = goPrev;
+  $('next').onclick = goNext;
+  if($('scrub-prev')) $('scrub-prev').onclick = goPrev;
+  if($('scrub-next')) $('scrub-next').onclick = goNext;
   $('btn-add-split').onclick = addSplitAtCurrent;
   $('btn-clear-splits').onclick = clearSplits;
   $('btn-write').onclick = writeParquet;
@@ -992,10 +1193,17 @@ function setupModeButtons(){
       if(current==null) return;
       const note=$('note').value.trim();
       const mark=btn.dataset.mark;
-      if(mark==='clear') await saveReview(current, null);
-      else await saveReview(current, {mark, note});
+      if(mark==='clear'){
+        await saveReview(current, null);
+        hideFlowNext();
+        updateJobRail();
+      } else {
+        await saveReview(current, {mark, note});
+        afterMarkAdvance(mark);
+      }
     };
   });
+  if($('btn-next-unmarked')) $('btn-next-unmarked').onclick = ()=>goNextUnmarked();
   $('note').onchange = async ()=>{
     if(current==null) return;
     const prev=loadReview(current)||{};
@@ -1044,6 +1252,13 @@ function setupModeButtons(){
     if(ev.key==='ArrowDown'||ev.key==='j'||ev.key==='J'){ bind(()=>setCursor(Math.min(Number($('scrub').max), Number($('scrub').value)+1))); return; }
     if(ev.key==='p' || ev.key==='P'){ bind(()=>{ const v=$('video'); if(v.paused) v.play(); else v.pause(); }); return; }
 
+    if(mode==='review'){
+      if(ev.key==='1'){ bind(()=>markCurrent('pass')); return; }
+      if(ev.key==='2'){ bind(()=>markCurrent('fail')); return; }
+      if(ev.key==='n' || ev.key==='N'){ bind(()=>goNextUnmarked()); return; }
+      return;
+    }
+
     if(mode!=='annotate') return;
     if(ev.key===' ' || ev.code==='Space' || ev.key==='Enter'){ bind(()=>addSplitAtCurrent()); return; }
     if(ev.key==='w' || ev.key==='W'){ bind(()=>writeParquet()); return; }
@@ -1052,15 +1267,145 @@ function setupModeButtons(){
   }, true);
 }
 
+async function markCurrent(mark){
+  if(mode!=='review' || current==null) return;
+  const note=$('note').value.trim();
+  await saveReview(current, {mark, note});
+  afterMarkAdvance(mark);
+}
+
+function hideFlowNext(){
+  const box=$('flow-next');
+  if(box) box.classList.remove('show');
+}
+
+function afterMarkAdvance(mark){
+  updateJobRail({step:'next'});
+  const next = findNextUnmarked(current);
+  const box=$('flow-next');
+  const text=$('flow-next-text');
+  if(!box || !text) return;
+  if(next==null){
+    text.textContent = `已标记 ${mark} · 本筛选列表已全部判定`;
+    box.classList.add('show');
+    const btn=$('btn-next-unmarked');
+    if(btn) btn.style.display='none';
+    return;
+  }
+  text.textContent = `已标记 ${mark} · 下一未标 ep${next}`;
+  const btn=$('btn-next-unmarked');
+  if(btn) btn.style.display='';
+  box.classList.add('show');
+  // Little Hire: auto-advance after a short beat so the save registers visually
+  window.clearTimeout(afterMarkAdvance._t);
+  afterMarkAdvance._t = window.setTimeout(()=>{
+    selectEpisode(next);
+    hideFlowNext();
+    updateJobRail({step:'watch'});
+  }, 380);
+}
+
+function findNextUnmarked(afterEp){
+  const list=filtered();
+  if(!list.length) return null;
+  const start = Math.max(0, list.findIndex(e=>e.episode_index===afterEp));
+  for(let i=1;i<=list.length;i++){
+    const e = list[(start+i) % list.length];
+    if(e.episode_index===afterEp && list.length===1){
+      const r=loadReview(e.episode_index);
+      return (r && r.mark) ? null : e.episode_index;
+    }
+    const r=loadReview(e.episode_index);
+    if(!r || !r.mark) return e.episode_index;
+  }
+  return null;
+}
+
+function goNextUnmarked(){
+  const next = findNextUnmarked(current);
+  if(next==null){
+    const box=$('flow-next');
+    const text=$('flow-next-text');
+    if(box && text){ text.textContent='没有未标记的 episode'; box.classList.add('show'); }
+    return;
+  }
+  hideFlowNext();
+  selectEpisode(next);
+  updateJobRail({step:'watch'});
+}
+
+function reviewProgress(){
+  const list = episodes || [];
+  let marked=0;
+  for(const e of list){
+    const r=loadReview(e.episode_index);
+    if(r && r.mark) marked++;
+  }
+  return {marked, total:list.length};
+}
+
+function updateJobRail(opts){
+  const reviewOn = mode==='review';
+  const stmt=$('job-statement');
+  const steps=$('flow-steps');
+  const progLabel=$('job-progress-label');
+  const progBar=$('job-progress-bar');
+  if(!stmt || !steps) return;
+
+  if(reviewOn){
+    stmt.innerHTML = '<strong>本屏任务</strong>：看完曲线后判定本集，推进到下一未标 · 导出/重标是批次收尾';
+    const step = (opts && opts.step) || (loadReview(current) && loadReview(current).mark ? 'next' : 'decide');
+    const items = [
+      {id:'watch', label:'看视频/曲线'},
+      {id:'decide', label:'判定 pass/fail'},
+      {id:'next', label:'下一未标'},
+    ];
+    steps.innerHTML = items.map((it,i)=>{
+      let cls = '';
+      if(it.id===step) cls='active';
+      else if(items.findIndex(x=>x.id===step) > i) cls='done';
+      return `<li class="${cls}"><span class="n">${i+1}</span>${it.label}</li>`;
+    }).join('');
+    const {marked,total} = reviewProgress();
+    if(progLabel) progLabel.textContent = total ? `已判定 ${marked}/${total}` : '—';
+    if(progBar) progBar.style.width = total ? `${Math.round(100*marked/Math.max(1,total))}%` : '0%';
+  } else {
+    stmt.innerHTML = '<strong>本屏任务</strong>：扫到分界 → 设 split → 写入 parquet · 删除是危险操作';
+    const nSplits = (splits||[]).length;
+    const step = nSplits ? 'write' : 'split';
+    const items = [
+      {id:'scrub', label:'扫到分界'},
+      {id:'split', label:'设为分界'},
+      {id:'write', label:'写入 parquet'},
+    ];
+    steps.innerHTML = items.map((it,i)=>{
+      let cls = '';
+      if(it.id===step) cls='active';
+      else if((step==='write' && i<2) || (step==='split' && i===0)) cls='done';
+      return `<li class="${cls}"><span class="n">${i+1}</span>${it.label}</li>`;
+    }).join('');
+    if(progLabel) progLabel.textContent = nSplits ? `本集 ${nSplits} 个分界` : '尚未设分界';
+    if(progBar) progBar.style.width = nSplits ? `${Math.min(100, 20+nSplits*20)}%` : '8%';
+  }
+}
+
 async function setMode(m){
   mode=m;
-  $('mode-review').classList.toggle('active', m==='review');
-  $('mode-annotate').classList.toggle('active', m==='annotate');
-  $('panel-review').style.display = m==='review' ? 'flex' : 'none';
-  $('panel-annotate').style.display = m==='annotate' ? 'flex' : 'none';
+  const reviewOn = m==='review';
+  $('mode-review').classList.toggle('active', reviewOn);
+  $('mode-annotate').classList.toggle('active', !reviewOn);
+  $('mode-review').setAttribute('aria-selected', reviewOn ? 'true' : 'false');
+  $('mode-annotate').setAttribute('aria-selected', reviewOn ? 'false' : 'true');
+  $('panel-review').style.display = reviewOn ? 'flex' : 'none';
+  $('panel-annotate').style.display = reviewOn ? 'none' : 'flex';
+  const panelLabel = $('panel-label');
+  if(panelLabel) panelLabel.textContent = reviewOn ? '本集判定' : '标注操作';
+  const brandSub = document.querySelector('.brand .sub');
+  if(brandSub) brandSub.textContent = reviewOn ? '检查 advantage' : '标注 stage';
   $('hint').innerHTML = m==='annotate'
-    ? '快捷键：<kbd>Space</kbd> 设分界 · <kbd>W</kbd> 写入 · <kbd>C</kbd> 清空 · <kbd>Del</kbd> 删除本 ep · <kbd>P</kbd> 播放 · <kbd>←/→</kbd> 换 ep · <kbd>↑/↓</kbd> 逐帧。删除后会把后面的 ep <b>重新编号</b>为连续 0…N-1（可能稍慢）。'
-    : '检查模式：人工✗=导出时硬剔除。可导出干净数据集（value 写入 data/），或换模型对 fail/suspicious 重标。<kbd>←/→</kbd> 换 ep · <kbd>P</kbd> 播放/暂停。';
+    ? '<kbd>Space</kbd> 分界 · <kbd>W</kbd> 写入 · <kbd>C</kbd> 清空 · <kbd>←/→</kbd> 换 ep · <kbd>↑/↓</kbd> 逐帧 · <kbd>P</kbd> 播放'
+    : '任务流：看曲线 → <kbd>1</kbd>合理 / <kbd>2</kbd>不合理 → 自动下一未标 · <kbd>N</kbd>跳未标 · 导出/重标在折叠区';
+  hideFlowNext();
   filter='all';
   meta = await (await fetch('/api/meta')).json();
   fillDatasetSelects();
@@ -1075,6 +1420,7 @@ async function setMode(m){
   episodes = data.episodes || [];
   renderFilters();
   renderList();
+  updateJobRail({step: m==='review' ? 'watch' : 'scrub'});
   if(episodes.length) selectEpisode(episodes[0].episode_index);
 }
 
@@ -1085,9 +1431,19 @@ function renderFilters(){
     : [['all','all'],['likely_ok','ok'],['weak_ok','weak'],['suspicious','suspicious'],['has_task_index','discretized'],['excluded','excluded(fail)'],['kept','kept'],['reviewed','my reviewed']];
   for(const [k,label] of opts){
     const b=document.createElement('button');
-    b.textContent=label; b.dataset.filter=k;
+    b.type='button'; b.textContent=label; b.dataset.filter=k;
+    b.setAttribute('aria-pressed', filter===k ? 'true' : 'false');
     if(filter===k) b.classList.add('active');
-    b.onclick=()=>{ filter=k; [...box.children].forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderList(); };
+    b.onclick=()=>{
+      filter=k;
+      [...box.children].forEach(x=>{
+        x.classList.remove('active');
+        x.setAttribute('aria-pressed','false');
+      });
+      b.classList.add('active');
+      b.setAttribute('aria-pressed','true');
+      renderList();
+    };
     box.appendChild(b);
   }
 }
@@ -1151,6 +1507,8 @@ function highlightSelectedEpisode(){
 
 async function selectEpisode(epIdx){
   current=epIdx;
+  const epHint=$('ep-current-hint');
+  if(epHint) epHint.textContent = `ep ${String(epIdx).padStart(4,'0')}`;
   highlightSelectedEpisode(); // don't rebuild list (that jumps scroll)
   // Freeze scrub sync until this episode's video is positioned at frame 0.
   const syncGen = ++videoSyncGen;
@@ -1173,6 +1531,12 @@ async function selectEpisode(epIdx){
   nFrames = series.n_frames || em.n_frames || 0;
   splits = [...(em.splits || [])];
   renderSplits();
+  if(mode==='review'){
+    const r=loadReview(epIdx);
+    updateJobRail({step: (r && r.mark) ? 'next' : 'decide'});
+  } else {
+    updateJobRail({step: splits.length ? 'write' : 'scrub'});
+  }
 
   $('detail').textContent = mode==='annotate'
     ? `ep ${epIdx} · ${nFrames} frames · status=${em.status} · splits=[${splits.join(', ')}]`
@@ -1232,7 +1596,7 @@ function renderSplits(){
   splits.forEach((s, idx)=>{
     const chip=document.createElement('span');
     chip.className='split-chip';
-    chip.innerHTML=`分界${idx+1}: f${s} <button title="删除">×</button>`;
+    chip.innerHTML=`分界${idx+1}: f${s} <button type="button" title="删除" aria-label="删除分界 ${idx+1}">×</button>`;
     chip.querySelector('button').onclick=async ()=>{
       splits=splits.filter(x=>x!==s);
       await persistSplits(false);
@@ -1253,6 +1617,7 @@ async function addSplitAtCurrent(){
   await persistSplits(false);
   await refreshPreview();
   renderSplits();
+  updateJobRail({step:'write'});
 }
 
 async function clearSplits(){
@@ -1263,6 +1628,7 @@ async function clearSplits(){
   await refreshPreview();
   renderSplits();
   await reloadEpisodeListKeepCurrent();
+  updateJobRail({step:'scrub'});
 }
 
 async function persistSplits(written){
@@ -1301,6 +1667,7 @@ async function writeParquet(){
   await reloadEpisodeListKeepCurrent();
   await selectEpisode(current);
   $('detail').textContent=`已写入 ep ${current} · splits=[${splits.join(', ')}] · bak ok`;
+  updateJobRail({step:'write'});
 }
 
 async function deleteCurrentEpisode(){
@@ -1358,13 +1725,18 @@ function taskIndexSpans(ti){
 function chartThemeColors(){
   const light = currentTheme() === 'light';
   return {
-    axis: light ? '#5a6b82' : '#8b9bb4',
-    legend: light ? '#2a3a50' : '#c5d0e0',
-    grid: light ? 'rgba(26,36,51,.08)' : 'rgba(255,255,255,.04)',
-    gridY: light ? 'rgba(26,36,51,.10)' : 'rgba(255,255,255,.06)',
-    disc: light ? '#145a9c' : '#9bbcff',
-    posBand: light ? 'rgba(31,154,98,.14)' : 'rgba(61,190,123,.16)',
-    negBand: light ? 'rgba(208,69,76,.08)' : 'rgba(226,92,92,.08)',
+    axis: light ? '#64748b' : '#a1a1aa',
+    legend: light ? '#334155' : '#cbd5e1',
+    grid: light ? 'rgba(15,23,42,.08)' : 'rgba(255,255,255,.045)',
+    gridY: light ? 'rgba(15,23,42,.10)' : 'rgba(255,255,255,.06)',
+    disc: light ? '#0284c7' : '#7dd3fc',
+    posBand: light ? 'rgba(5,150,105,.14)' : 'rgba(52,211,153,.14)',
+    negBand: light ? 'rgba(220,38,38,.08)' : 'rgba(248,113,113,.08)',
+    abs: light ? '#0284c7' : '#38bdf8',
+    aadv: light ? '#059669' : '#34d399',
+    radv: light ? '#b45309' : '#fbbf24',
+    stage: light ? '#7c3aed' : '#a78bfa',
+    aoi: light ? '#d97706' : '#fbbf24',
   };
 }
 
@@ -1383,15 +1755,15 @@ function drawChart(series, preview){
   const discName = (series && series.is_positive && series.is_positive.length) ? 'is_positive' : 'task_index';
   const hasDisc = mode==='review' && !!discSeries;
   if(mode==='review'){
-    if(series.absolute_value) datasets.push({label:'absolute_value', data:series.absolute_value, borderColor:'#3d9cf0', borderWidth:1.5, pointRadius:0, tension:0.1});
-    if(series.absolute_advantage) datasets.push({label:'absolute_advantage', data:series.absolute_advantage, borderColor:'#3ecf8e', borderWidth:1.2, pointRadius:0, tension:0.1});
-    if(series.relative_advantage) datasets.push({label:'relative_advantage', data:series.relative_advantage, borderColor:'#f0b429', borderWidth:1, pointRadius:0, borderDash:[4,3], tension:0.1});
+    if(series.absolute_value) datasets.push({label:'absolute_value', data:series.absolute_value, borderColor:theme.abs, borderWidth:1.5, pointRadius:0, tension:0.1});
+    if(series.absolute_advantage) datasets.push({label:'absolute_advantage', data:series.absolute_advantage, borderColor:theme.aadv, borderWidth:1.2, pointRadius:0, tension:0.1});
+    if(series.relative_advantage) datasets.push({label:'relative_advantage', data:series.relative_advantage, borderColor:theme.radv, borderWidth:1, pointRadius:0, borderDash:[4,3], tension:0.1});
     if(hasDisc){
       datasets.push({
         label:`${discName} (1=pos)`,
         data:discSeries.map(v=>Number(v)|0),
         borderColor:theme.disc,
-        backgroundColor:'rgba(155,188,255,.15)',
+        backgroundColor: currentTheme()==='light' ? 'rgba(2,132,199,.12)' : 'rgba(125,211,252,.12)',
         borderWidth:1.5,
         pointRadius:0,
         stepped:true,
@@ -1400,8 +1772,8 @@ function drawChart(series, preview){
       });
     }
   } else {
-    if(preview && preview.length) datasets.push({label:'preview stage_progress_gt', data:preview, borderColor:'#b57bff', borderWidth:2, pointRadius:0, tension:0});
-    if(series.stage_progress_gt) datasets.push({label:'saved stage_progress_gt', data:series.stage_progress_gt, borderColor:'#3ecf8e', borderWidth:1.2, pointRadius:0, borderDash:[5,4], tension:0});
+    if(preview && preview.length) datasets.push({label:'preview stage_progress_gt', data:preview, borderColor:theme.stage, borderWidth:2, pointRadius:0, tension:0});
+    if(series.stage_progress_gt) datasets.push({label:'saved stage_progress_gt', data:series.stage_progress_gt, borderColor:theme.aadv, borderWidth:1.2, pointRadius:0, borderDash:[5,4], tension:0});
   }
   const scales = {
     x:{ ticks:{color:theme.axis, maxTicksLimit:10}, grid:{color:theme.grid}, title:{display:true, text:'frame', color:theme.axis} },
@@ -1450,12 +1822,12 @@ function drawChart(series, preview){
         const frame=Number($('scrub').value);
         const x=xScale.getPixelForValue(frame);
         ctx.save();
-        ctx.strokeStyle='#f0b429'; ctx.lineWidth=1;
+        ctx.strokeStyle=theme.aoi; ctx.lineWidth=1;
         ctx.beginPath(); ctx.moveTo(x,yScale.top); ctx.lineTo(x,yScale.bottom); ctx.stroke();
         if(mode==='annotate'){
           for(const s of splits){
             const xs=xScale.getPixelForValue(s);
-            ctx.strokeStyle='#b57bff'; ctx.setLineDash([4,3]);
+            ctx.strokeStyle=theme.stage; ctx.setLineDash([4,3]);
             ctx.beginPath(); ctx.moveTo(xs,yScale.top); ctx.lineTo(xs,yScale.bottom); ctx.stroke();
             ctx.setLineDash([]);
           }
