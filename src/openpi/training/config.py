@@ -2125,8 +2125,10 @@ _CONFIGS = [
         fsdp_devices=2,
         wandb_enabled=True,
     ),
-    # FlattenFoldClothes short-horizon MEM (visual + proprio); continue from mix1110…/10000.
-    # Mix: flatten 60% (53+7) / dagger 40% (18+13+9); fps=20 → memory_stride=20.
+    # FlattenFoldClothes short-horizon MEM (visual + proprio).
+    # First MEM pass on fold_clothes/*; init from non-MEM clothes_d1124@15000.
+    # Frame-proportional mix weights → ~2.9 epoch each at 150k × bs16.
+    # 4×A100-80G FSDP; OOM if batch too large (64 OOM'd on 2-GPU MEM).
     TrainConfig(
         name="pi05_flatten_fold_clothes_mem",
         model=pi0_config.Pi0Config(
@@ -2137,49 +2139,55 @@ _CONFIGS = [
             memory_stride=20,
         ),
         data=LerobotAgilexDataConfig(
-            repo_id="/data3/kian_workspace/kai0/checkpoints/my_fold_cont_dagger",
+            repo_id="/home/kian/kai0/data/FlattenFold/base",
             assets=AssetsConfig(
-                assets_dir="/data3/kian_workspace/kai0/checkpoints",
-                asset_id="my_fold_cont_dagger",
+                assets_dir="/home/kian/kai0/checkpoints",
+                asset_id="pi05_flatten_fold_cont_dagger/my_fold_cont_dagger",
             ),
             default_prompt="Flatten and fold the cloth.",
             use_delta_joint_actions=False,
             base_config=DataConfig(prompt_from_task=True),
             mixtures=(
-                # flatten 60
                 LeRobotMixture(
-                    repo_id="/data3/kian_workspace/kai0/data/FlattenFoldClothes/flatten_fold_clothes_base_lerobot",
-                    weight=53,
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_clothes_lerobot_base",
+                    weight=555.0,
                 ),
                 LeRobotMixture(
-                    repo_id="/data3/kian_workspace/kai0/data/FlattenFoldClothes/flatten_fold_clothes_bw_1116_lerobot",
-                    weight=7,
-                ),
-                # dagger 40
-                LeRobotMixture(
-                    repo_id="/data3/kian_workspace/kai0/data/FlattenFoldClothes/kai0_dagger_human_clothes_1106_lerobot",
-                    weight=18,
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_blue_purple_1124_lerobot",
+                    weight=64.0,
                 ),
                 LeRobotMixture(
-                    repo_id="/data3/kian_workspace/kai0/data/FlattenFoldClothes/kai0_dagger_human_clothes_1110_lerobot",
-                    weight=13,
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_blue_white_11_16_lerobot",
+                    weight=64.0,
                 ),
                 LeRobotMixture(
-                    repo_id="/data3/kian_workspace/kai0/data/FlattenFoldClothes/kai0_dagger_human_clothes_b_1117_lerobot",
-                    weight=9,
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/flatten_fold_blue_purple_1202_lerobot",
+                    weight=43.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/kai0_dagger_human_lerobot_1106_1110_1117",
+                    weight=71.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/kai0_dagger_flatten_fold_clothes_1119_human_lerobot",
+                    weight=26.0,
+                ),
+                LeRobotMixture(
+                    repo_id="/home/kian/kai0/data/FlattenFold/fold_clothes/kai0_dagger_1123_human_lerobot",
+                    weight=2.0,
                 ),
             ),
         ),
         weight_loader=weight_loaders.CheckpointWeightLoader(
-            "/data3/kian_workspace/kai0/checkpoints/pi05_flatten_fold_mix1110_replay25_dagger40_bw1116_d1117/10000/params"
+            "/home/kian/kai0/checkpoints/pi05_flatten_fold_clothes_d1124/my_fold_clothes_d1124/15000/params"
         ),
-        num_train_steps=100_000,
-        save_interval=10_000,
-        keep_period=10_000,
+        checkpoint_base_dir="/data1/kian/checkpoints",
+        num_train_steps=150_000,
+        save_interval=30_000,
+        keep_period=30_000,
         num_workers=8,
-        # MEM (6-frame space-time attn): 128 and 64 OOM'd on 2xA100-80G; using 8.
-        batch_size=8,
-        fsdp_devices=2,
+        batch_size=16,
+        fsdp_devices=4,
         wandb_enabled=True,
     ),
     #**************************TeeShirtSort AWBC*******************************
